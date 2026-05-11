@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bwsfgfnc030xl"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_6vxii"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vyq75"]
+
+[node name="Car_1" type="Area2D" unique_id=1096769411]
+script = ExtResource("1_6vxii")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=524604385]
+shape = SubResource("RectangleShape2D_vyq75")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cu8p64rij6g76"]
+
+[ext_resource type="Texture2D" uid="uid://b5k8dhwlg3puv" path="res://sprites/NPC.png" id="1_nh2m4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh2m4"]
+size = Vector2(20, 102)
+
+[node name="NPC" type="CharacterBody2D" unique_id=125745209]
+
+[node name="Npc" type="Sprite2D" parent="." unique_id=645965163]
+texture_filter = 1
+texture = ExtResource("1_nh2m4")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545291619]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_nh2m4")

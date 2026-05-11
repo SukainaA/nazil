@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bhly4fol8k1lt"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_k12y4"]
+[ext_resource type="Texture2D" uid="uid://ckda3dc88q02m" path="res://sprites/cat.png" id="2_c751u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eypq5"]
+radius = 19.416489
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayi7q"]
+atlas = ExtResource("2_c751u")
+region = Rect2(0, 0, 62, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jyh3f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayi7q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Animals" type="Area2D" unique_id=882383075]
+script = ExtResource("1_k12y4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1030642023]
+shape = SubResource("CircleShape2D_eypq5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1882155198]
+position = Vector2(3.8146973e-06, -3.8146973e-06)
+scale = Vector2(1.609091, 1.6090909)
+sprite_frames = SubResource("SpriteFrames_jyh3f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

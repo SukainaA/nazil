@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bqqktm1j2osi3"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_yw2dd"]
+[ext_resource type="Texture2D" uid="uid://csqablu868tsa" path="res://sprites/animation/Npc man walking (1).png" id="2_yw2dd"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yw2dd"]
+radius = 13.0
+height = 106.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtuj0"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(0, 0, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v5hj"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(84, 0, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uboen"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(168, 0, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktya3"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(0, 147, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um2fm"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(84, 147, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gc2v"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(168, 147, 84, 147)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkqsy"]
+atlas = ExtResource("2_yw2dd")
+region = Rect2(0, 294, 84, 147)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3v5hj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtuj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v5hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uboen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktya3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_um2fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gc2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkqsy")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 7.0
+}]
+
+[node name="People" type="Area2D" unique_id=9609160]
+script = ExtResource("1_yw2dd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2017125900]
+shape = SubResource("CapsuleShape2D_yw2dd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=146095602]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_3v5hj")
+animation = &"Walking"
+autoplay = "Walking"
+frame = 4
+frame_progress = 0.9504267
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

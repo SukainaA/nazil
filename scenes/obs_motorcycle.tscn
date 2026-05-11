@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://u6ter42et7o8"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_i1tii"]
+[ext_resource type="Texture2D" uid="uid://42lspd8iddeg" path="res://sprites/Delivery driver.png" id="2_i1tii"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i1tii"]
+radius = 18.718788
+height = 58.523487
+
+[node name="Motorcycle" type="Area2D" unique_id=1917041472]
+scale = Vector2(2, 2)
+script = ExtResource("1_i1tii")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=358478606]
+texture_filter = 1
+position = Vector2(1, 0)
+scale = Vector2(0.6959459, 0.695946)
+texture = ExtResource("2_i1tii")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660311378]
+position = Vector2(5.499999, 12)
+rotation = 2.1487374
+shape = SubResource("CapsuleShape2D_i1tii")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

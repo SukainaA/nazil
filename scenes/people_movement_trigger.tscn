@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b6m278pvy7hau"]
+
+[ext_resource type="Script" uid="uid://o2gm4ycdvial" path="res://scripts/people_movement_trigger.gd" id="1_llj30"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_llj30"]
+a = Vector2(-39.44847, -377.1682)
+b = Vector2(23.930962, 160.11858)
+
+[node name="people_movement_trigger" type="Area2D" unique_id=1153818700]
+script = ExtResource("1_llj30")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=125767345]
+position = Vector2(116.5, -88)
+skew = 0.9738937
+shape = SubResource("SegmentShape2D_llj30")

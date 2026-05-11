@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bl6kxv801txkv"]
+
+[ext_resource type="Texture2D" uid="uid://pnhy27dxuh6p" path="res://sprites/seating_guide.PNG" id="1_4fk0h"]
+[ext_resource type="Script" uid="uid://cvju5snmxfild" path="res://scripts/seating_guide.gd" id="1_id85h"]
+[ext_resource type="FontFile" uid="uid://huicufmtducg" path="res://sprites/alfont_com_خط-إليا-1.ttf" id="3_q21sk"]
+[ext_resource type="Texture2D" uid="uid://bhdxt1t6f4hpp" path="res://sprites/Buttons.png" id="4_3duyf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5oder"]
+texture = ExtResource("4_3duyf")
+modulate_color = Color(1, 1, 1, 0.851)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rr2ny"]
+texture = ExtResource("4_3duyf")
+
+[node name="Control" type="Control" unique_id=362090283]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_id85h")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=361962397]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1744945844]
+texture = ExtResource("1_4fk0h")
+centered = false
+
+[node name="memory_guide" type="RichTextLabel" parent="CanvasLayer" unique_id=1043553579]
+offset_left = 189.0
+offset_top = 22.0
+offset_right = 999.0
+offset_bottom = 142.0
+theme_override_fonts/normal_font = ExtResource("3_q21sk")
+theme_override_font_sizes/normal_font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxTexture_5oder")
+text = "اسحب       النفرات       لمكانهم"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="memory_guide2" type="RichTextLabel" parent="CanvasLayer" unique_id=334760261]
+offset_left = 497.0
+offset_top = 538.0
+offset_right = 725.0
+offset_bottom = 611.0
+theme_override_fonts/normal_font = ExtResource("3_q21sk")
+theme_override_font_sizes/normal_font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxTexture_rr2ny")
+text = "جاهز "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1681604487]
+offset_left = 504.0
+offset_top = 545.0
+offset_right = 719.0
+offset_bottom = 605.0
+flat = true
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]

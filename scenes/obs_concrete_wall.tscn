@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bioydtnjm3cd1"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_2h5ie"]
+[ext_resource type="Texture2D" uid="uid://ci0e0mvr1togd" path="res://sprites/Concrete block.png" id="2_2h5ie"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cydq1"]
+size = Vector2(86, 70)
+
+[node name="ConcreteWall" type="Area2D" unique_id=1410659707]
+scale = Vector2(1.4, 1.4)
+script = ExtResource("1_2h5ie")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1260713806]
+shape = SubResource("RectangleShape2D_cydq1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1172672466]
+texture_filter = 1
+position = Vector2(1.0000019, -1.0000019)
+texture = ExtResource("2_2h5ie")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

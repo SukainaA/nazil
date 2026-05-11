@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c33f7mtg4dr0n"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_eeq2k"]
+[ext_resource type="Texture2D" uid="uid://5ceb4jup6gs0" path="res://sprites/Ice track.png" id="2_viw70"]
+[ext_resource type="AudioStream" uid="uid://bochw21depwc4" path="res://audio/ice_cream.wav" id="3_viw70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgrsm"]
+size = Vector2(119.2939, 84.93885)
+
+[node name="Icecream_truck" type="Area2D" unique_id=1917041472]
+scale = Vector2(2, 2)
+script = ExtResource("1_eeq2k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=358478606]
+texture_filter = 1
+texture = ExtResource("2_viw70")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660311378]
+position = Vector2(-24, 50.5)
+rotation = 0.46291155
+shape = SubResource("RectangleShape2D_bgrsm")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1599730920]
+stream = ExtResource("3_viw70")
+volume_db = -20.0
+autoplay = true
+stream_paused = true
+max_distance = 1150.0
+attenuation = 1.7411013
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

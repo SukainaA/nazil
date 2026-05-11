@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dmdxds065p8su"]
+
+[ext_resource type="Texture2D" uid="uid://v8ye10k6fkxf" path="res://sprites/animation/Wining_screen.png" id="1_wv5lq"]
+
+[node name="win_screen" type="Control" unique_id=1950161842]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=937519409]
+position = Vector2(575, 327)
+scale = Vector2(0.598669, 0.600926)
+texture = ExtResource("1_wv5lq")

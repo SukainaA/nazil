@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bedf6tdr4qhgj"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_6jk82"]
+[ext_resource type="Texture2D" uid="uid://dqe4jpujh8sgl" path="res://sprites/Regular car.png" id="2_6jk82"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgrsm"]
+size = Vector2(75, 53)
+
+[node name="Taxi" type="Area2D" unique_id=1917041472]
+script = ExtResource("1_6jk82")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=358478606]
+texture = ExtResource("2_6jk82")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660311378]
+position = Vector2(-8.5, 11)
+rotation = 0.47474763
+shape = SubResource("RectangleShape2D_bgrsm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

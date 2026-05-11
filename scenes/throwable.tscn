@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cg818qprsrqye"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_ef5ia"]
+[ext_resource type="Texture2D" uid="uid://b8ijgxs5xll4l" path="res://sprites/Gaz.png" id="2_ef5ia"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ef5ia"]
+size = Vector2(95, 91)
+
+[node name="throwable" type="Area2D" unique_id=1380797935]
+script = ExtResource("1_ef5ia")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=407352268]
+modulate = Color(1.7136636, 1.7136636, 1.7136636, 1)
+texture_filter = 1
+position = Vector2(1, 0)
+scale = Vector2(2.8249998, 2.8249998)
+texture = ExtResource("2_ef5ia")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582270789]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_ef5ia")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

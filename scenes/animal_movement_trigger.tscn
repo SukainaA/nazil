@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cggr1o066wivo"]
+
+[ext_resource type="Script" uid="uid://4iwl2ghkdh0r" path="res://scripts/animal_movement_trigger.gd" id="1_28yhh"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_6sttr"]
+b = Vector2(425, -318)
+
+[node name="animal_trigger" type="Area2D" unique_id=1263306237]
+script = ExtResource("1_28yhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1386276304]
+shape = SubResource("SegmentShape2D_6sttr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

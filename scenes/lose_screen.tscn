@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://byimvqepc5uqb"]
+
+[ext_resource type="Script" uid="uid://cy2qlosaxknhl" path="res://scripts/lose_screen.gd" id="1_lytqm"]
+[ext_resource type="Texture2D" uid="uid://bn5eno72crx2n" path="res://sprites/animation/Losing_screen.png" id="1_uglf1"]
+[ext_resource type="FontFile" uid="uid://huicufmtducg" path="res://sprites/alfont_com_خط-إليا-1.ttf" id="3_v2sw8"]
+[ext_resource type="Texture2D" uid="uid://bhdxt1t6f4hpp" path="res://sprites/Buttons.png" id="4_0wxbn"]
+
+[node name="lose_screen" type="Control" unique_id=1950161842]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lytqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=937519409]
+position = Vector2(575, 327)
+scale = Vector2(0.598669, 0.600926)
+texture = ExtResource("1_uglf1")
+
+[node name="restart" type="Button" parent="." unique_id=1486489691]
+layout_mode = 0
+offset_left = 859.0
+offset_top = 264.0
+offset_right = 1083.0
+offset_bottom = 430.0
+theme_override_fonts/font = ExtResource("3_v2sw8")
+theme_override_font_sizes/font_size = 32
+text = "جرب مرة ثانية"
+icon = ExtResource("4_0wxbn")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dc8tavff1n6s4"]
+
+[ext_resource type="Script" path="res://scripts/collect_chai.gd" id="1_u6yn1"]
+[ext_resource type="Texture2D" uid="uid://b45w77thwxmbj" path="res://sprites/Tea istkan.png" id="2_u6yn1"]
+
+[sub_resource type="Animation" id="Animation_u6yn1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 9.536743e-07)]
+}
+
+[sub_resource type="Animation" id="Animation_5n2ve"]
+resource_name = "floating_chai"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.54, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 9.536743e-07), Vector2(0, -19), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eyo1m"]
+_data = {
+&"RESET": SubResource("Animation_u6yn1"),
+&"floating_chai": SubResource("Animation_5n2ve")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u6yn1"]
+radius = 37.0
+height = 152.0
+
+[node name="CollectChai" type="Area2D" unique_id=1915497853]
+script = ExtResource("1_u6yn1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2031706392]
+modulate = Color(1.1353697, 1.1353697, 1.1353697, 1)
+texture_filter = 1
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(1.8393333, 1.8170927)
+texture = ExtResource("2_u6yn1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=751456499]
+libraries/ = SubResource("AnimationLibrary_eyo1m")
+autoplay = &"floating_chai"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=553538801]
+shape = SubResource("CapsuleShape2D_u6yn1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

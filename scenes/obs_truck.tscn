@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1r7ykjdic2pj"]
+
+[ext_resource type="Texture2D" uid="uid://dt5npl0anxcbs" path="res://sprites/Truck.png" id="1_bgrsm"]
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_l0lmp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgrsm"]
+size = Vector2(119.2939, 84.93885)
+
+[node name="Truck" type="Area2D" unique_id=1917041472]
+scale = Vector2(1.3, 1.3)
+script = ExtResource("1_l0lmp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=358478606]
+texture_filter = 1
+texture = ExtResource("1_bgrsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660311378]
+position = Vector2(-9.496966, 27.488394)
+rotation = 0.46291155
+shape = SubResource("RectangleShape2D_bgrsm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

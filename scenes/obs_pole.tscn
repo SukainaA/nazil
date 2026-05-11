@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b4myuopwy1rd6"]
+
+[ext_resource type="Script" uid="uid://cafqndpkl5k0t" path="res://scripts/anger_zone.gd" id="1_5ufj7"]
+[ext_resource type="Texture2D" uid="uid://byk1vkrekyoj1" path="res://sprites/pole.png" id="1_jwkbf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgrsm"]
+size = Vector2(230.16786, 5.8773017)
+
+[node name="pole" type="Area2D" unique_id=1917041472 groups=["jumpable_obs"]]
+scale = Vector2(2, 2)
+collision_layer = 2
+script = ExtResource("1_5ufj7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=660311378]
+position = Vector2(0.24821071, 0.3648976)
+rotation = -0.5973272
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_bgrsm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=546082242]
+position = Vector2(-9.000008, 1.5)
+rotation = 0.96400917
+scale = Vector2(0.35852084, 0.3585208)
+texture = ExtResource("1_jwkbf")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
